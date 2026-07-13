@@ -34,7 +34,7 @@ def headings(ctx: AuditContext) -> CheckResult:
             name="Heading hierarchy",
             passed=True,
             score=1.0,
-            weight=0.15,
+            weight=0.05,
             evidence=f"{len(hs)} headings with exactly one H1 and a sane hierarchy",
         )
 
@@ -44,7 +44,7 @@ def headings(ctx: AuditContext) -> CheckResult:
         name="Heading hierarchy",
         passed=False,
         score=score,
-        weight=0.15,
+        weight=0.05,
         evidence=f"Heading issues: {'; '.join(problems)}",
         fix="Use exactly one H1 that states the page topic, then H2/H3 in order — "
         "AI answer engines use headings to segment and quote your content",

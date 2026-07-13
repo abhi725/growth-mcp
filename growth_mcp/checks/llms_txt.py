@@ -13,7 +13,7 @@ def llms_txt(ctx: AuditContext) -> CheckResult:
             name="llms.txt present",
             passed=True,
             score=1.0,
-            weight=0.10,
+            weight=0.05,
             evidence="An llms.txt file was found at the site root",
         )
     return CheckResult(
@@ -21,7 +21,7 @@ def llms_txt(ctx: AuditContext) -> CheckResult:
         name="llms.txt present",
         passed=False,
         score=0.0,
-        weight=0.10,
+        weight=0.05,
         evidence="No llms.txt found — AI crawlers have no curated guide to your site",
         fix="Add an llms.txt at the site root: '# Site Name', a '> summary' line, "
         "and '## Sections' with [Title](url) links to your key pages (see llmstxt.org)",

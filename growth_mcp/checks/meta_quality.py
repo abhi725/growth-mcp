@@ -31,7 +31,7 @@ def meta_quality(ctx: AuditContext) -> CheckResult:
         name="Title & meta description",
         passed=passed,
         score=score,
-        weight=0.15,
+        weight=0.05,
         evidence=(
             f"Title ({len(title)} chars) and meta description ({len(desc)} chars) look good"
             if passed

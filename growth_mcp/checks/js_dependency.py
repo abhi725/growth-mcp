@@ -20,7 +20,7 @@ def js_dependency(ctx: AuditContext) -> CheckResult:
             name="Content in raw HTML",
             passed=True,
             score=1.0,
-            weight=0.20,
+            weight=0.10,
             evidence=f"{words} words of visible text in the raw HTML — AI crawlers can read it",
         )
 
@@ -39,7 +39,7 @@ def js_dependency(ctx: AuditContext) -> CheckResult:
         name="Content in raw HTML",
         passed=False,
         score=score,
-        weight=0.20,
+        weight=0.10,
         evidence=evidence,
         fix="Server-side render (SSR) or pre-render key pages so their text exists in the "
         "initial HTML — most AI crawlers never execute JavaScript",

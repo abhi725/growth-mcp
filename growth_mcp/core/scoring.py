@@ -5,7 +5,9 @@ from __future__ import annotations
 from growth_mcp.checks.base import CHECK_REGISTRY, AuditContext, CheckResult
 
 # Bump when check weights or scoring logic change, so score shifts are explainable.
-SCORING_VERSION = "1.0"
+# 2.0: added answer-optimization, citation-format and E-E-A-T checks (15 checks total);
+#      weights rebalanced across access/structure/content/trust dimensions.
+SCORING_VERSION = "2.0"
 
 
 def run_checks(ctx: AuditContext) -> list[CheckResult]:

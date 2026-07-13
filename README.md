@@ -54,12 +54,17 @@ Requires [uv](https://docs.astral.sh/uv/). From source instead: clone this repo 
 
 | Tool | What it does |
 |---|---|
-| `audit_ai_readiness(url)` | 6-check GEO audit → score/100, grade, evidence, fix list |
+| `audit_ai_readiness(url)` | 15-check GEO audit → score/100, grade, evidence, fix list |
 | `compare_ai_readiness(url_a, url_b)` | You vs. competitor — scores, winner, per-check diff |
 | `check_llms_txt(domain)` | Finds and validates `llms.txt` against the [llmstxt.org](https://llmstxt.org) format |
 | `audit_onpage_seo(url)` | Title/meta, H1s, canonical, Open Graph, alt coverage, links |
 
-**The 6 AI-readiness checks:** JSON-LD structured data · llms.txt presence · heading hierarchy · JS-rendered-content risk · title/meta quality · AI-crawler access in robots.txt (is GPTBot/ClaudeBot/PerplexityBot blocked?).
+**The 15 AI-readiness checks, across four dimensions:**
+
+- **Access & indexability (30%)** — AI-crawler access in robots.txt (GPTBot/ClaudeBot/PerplexityBot blocked?) · JS-rendered-content risk · noindex/nosnippet directives · XML sitemap
+- **Entity & structure (25%)** — JSON-LD structured data · heading hierarchy · title/meta quality · llms.txt presence
+- **Citation-ready content (30%)** — FAQ content & FAQPage schema · question-based headings · answer-first structure · lists & tables · factual density (stats/numbers)
+- **Trust & E-E-A-T (15%)** — author attribution · freshness dates
 
 **Prompts included:** `full_site_audit`, `compare_with_competitor` — available as slash-commands in clients that support MCP prompts.
 

@@ -15,9 +15,11 @@ mcp = FastMCP("growth-mcp")
 async def audit_ai_readiness(url: str) -> dict:
     """Audit a web page for AI-search (GEO) readiness: can ChatGPT, Perplexity, Claude and
     Google AI Overviews read, parse and cite this page? Returns a 0-100 score, per-check
-    evidence, and a prioritized fix list. Checks: JSON-LD structured data, llms.txt,
-    heading hierarchy, JS-rendered-content risk, title/meta quality, and whether
-    robots.txt blocks AI crawlers (GPTBot, ClaudeBot, PerplexityBot...)."""
+    evidence, and a prioritized fix list. 15 checks across four dimensions: access
+    (AI-crawler robots rules, JS-rendered-content risk, noindex/nosnippet, sitemap),
+    structure (JSON-LD, headings, title/meta, llms.txt), citation-ready content (FAQ
+    schema, question headings, answer-first, lists/tables, factual density), and
+    trust/E-E-A-T (author attribution, freshness dates)."""
     return await audit_url(url)
 
 

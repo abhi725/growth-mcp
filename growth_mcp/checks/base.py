@@ -18,6 +18,7 @@ class AuditContext:
     page: Page
     robots_txt: str | None = None
     llms_txt_found: bool = False
+    sitemap_found: bool = False
 
 
 @dataclass

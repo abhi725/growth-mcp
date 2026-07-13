@@ -34,7 +34,7 @@ def structured_data(ctx: AuditContext) -> CheckResult:
         name="Structured data (JSON-LD)",
         passed=passed,
         score=score,
-        weight=0.20,
+        weight=0.10,
         evidence=evidence,
         fix=fix,
     )

@@ -1,6 +1,6 @@
 [project]
 name = "growth-mcp"
-version = "0.1.0"
+version = "0.2.0"
 description = "Open-source MCP server that turns Claude/Cursor into a marketing analyst — AI-search (GEO) readiness audits, llms.txt validation, on-page SEO checks."
 readme = "README.md"
 license = { text = "MIT" }

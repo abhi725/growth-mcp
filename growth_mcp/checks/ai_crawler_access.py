@@ -10,7 +10,7 @@ from growth_mcp.checks.base import AuditContext, CheckResult, register
 
 AI_BOTS = ["GPTBot", "ClaudeBot", "PerplexityBot", "OAI-SearchBot", "Google-Extended"]
 
-WEIGHT = 0.20
+WEIGHT = 0.10
 
 
 def _parse_blocked(robots: str) -> tuple[list[str], bool]:

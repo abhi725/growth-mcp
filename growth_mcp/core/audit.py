@@ -37,15 +37,22 @@ async def audit_url(url: str) -> dict:
 
     page = parse_page(page_res.final_url, page_res.text, page_res.status)
     base = _origin(page_res.final_url)
-    robots_res, llms_res = await asyncio.gather(
+    robots_res, llms_res, sitemap_res = await asyncio.gather(
         fetch(base + "/robots.txt"),
         fetch(base + "/llms.txt"),
+        fetch(base + "/sitemap.xml"),
     )
+
+    robots_txt = robots_res.text if robots_res.ok else None
+    sitemap_found = (
+        sitemap_res.ok and ("<urlset" in sitemap_res.text or "<sitemapindex" in sitemap_res.text)
+    ) or bool(robots_txt and "sitemap:" in robots_txt.lower())
 
     ctx = AuditContext(
         page=page,
-        robots_txt=robots_res.text if robots_res.ok else None,
+        robots_txt=robots_txt,
         llms_txt_found=llms_res.ok and _looks_like_llms_txt(llms_res.text),
+        sitemap_found=sitemap_found,
     )
     report = aggregate(run_checks(ctx))
     return {"status": "ok", "url": page_res.final_url, **report}
