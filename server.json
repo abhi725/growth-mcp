@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.json",
+  "name": "io.github.abhi725/growth-mcp",
+  "description": "Marketing analysis MCP server: AI-search (GEO) readiness audits, llms.txt validation, on-page SEO checks, competitor comparison.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/abhi725/growth-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "growth-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "runtimeHint": "uvx"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Smithery registry config — https://smithery.ai
+startCommand:
+  type: stdio
+  configSchema: {}
+  commandFunction: |-
+    (config) => ({ command: "uvx", args: ["growth-mcp"] })
